@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="description" content="VANTA — магазин доступа к визуальному клиенту. Выбери срок: 7, 14, 30, 90 или 365 дней.">
+  <title>VANTA — Store</title>
+  <link rel="icon" type="image/svg+xml" href="vanta-mark.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #17171b;
+      --surface-3: #1d1d22;
+      --line: rgba(255,255,255,.085);
+      --line-strong: rgba(255,255,255,.14);
+      --text: #f3f3f5;
+      --muted: #92929c;
+      --faint: #666670;
+      --accent: #d7d7dc;
+      --accent-2: #ffffff;
+      --success: #9ac8ad;
+      --radius: 22px;
+      --shadow: 0 24px 80px rgba(0,0,0,.42);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(800px 470px at 85% -8%, rgba(255,255,255,.055), transparent 60%),
+        radial-gradient(700px 520px at -12% 35%, rgba(170,170,180,.035), transparent 64%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; letter-spacing: .14em; font-weight: 750; font-size: 15px; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 11px; background: linear-gradient(145deg,#29292e,#101013); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 26px rgba(0,0,0,.3); }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand small { display: block; color: var(--faint); font-size: 8px; letter-spacing: .2em; font-weight: 650; margin-top: 3px; }
+    .nav { display: flex; align-items: center; gap: 30px; color: #aaaab2; font-size: 12px; }
+    .nav a { transition: color .18s ease; }
+    .nav a:hover { color: #fff; }
+    .nav-cta { padding: 11px 16px; border: 1px solid var(--line-strong); border-radius: 999px; color: #eee; background: rgba(255,255,255,.035); }
+    .hero { padding: 88px 0 62px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .22em; color: #a7a7af; font-size: 10px; font-weight: 700; }
+    .eyebrow:before { content: ""; width: 22px; height: 1px; background: #d8d8dc; }
+    h1 { margin: 22px 0 18px; font-weight: 620; letter-spacing: -.065em; font-size: clamp(42px,6vw,72px); line-height: .99; }
+    h1 span { color: #8f8f99; }
+    .hero-copy { max-width: 520px; color: #a1a1ab; font-size: 15px; line-height: 1.75; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; margin-top: 30px; flex-wrap: wrap; }
+    .btn { min-height: 46px; border: 1px solid var(--line-strong); padding: 0 19px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: .04em; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #ececef; color: #101013; border-color: #ececef; }
+    .btn-primary:hover { background: #fff; }
+    .btn-secondary { background: rgba(255,255,255,.035); color: #e7e7ea; }
+    .hero-panel { min-height: 286px; border: 1px solid var(--line-strong); border-radius: 26px; padding: 25px; background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012)); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .hero-panel:before { content: "V"; position: absolute; right: 12px; bottom: -82px; font-size: 330px; line-height: 1; letter-spacing: -.15em; font-weight: 850; color: rgba(255,255,255,.025); pointer-events: none; }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; color: #a2a2ad; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .status-dot { width: 7px; height: 7px; background: var(--success); border-radius: 50%; box-shadow: 0 0 15px rgba(154,200,173,.5); display: inline-block; margin-right: 7px; }
+    .panel-title { position: relative; margin-top: 48px; font-size: 26px; line-height: 1.15; letter-spacing: -.045em; font-weight: 600; }
+    .panel-sub { position: relative; color: var(--muted); font-size: 12px; margin-top: 10px; line-height: 1.7; max-width: 265px; }
+    .panel-rule { position: relative; margin-top: 32px; height: 1px; background: var(--line-strong); }
+    .panel-meta { position: relative; display: flex; justify-content: space-between; margin-top: 15px; color: #777781; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-kicker { color: #888892; text-transform: uppercase; letter-spacing: .2em; font-size: 9px; font-weight: 750; }
+    h2 { margin: 9px 0 0; font-size: clamp(26px,4vw,38px); letter-spacing: -.05em; font-weight: 600; }
+    .section-note { color: #8c8c96; font-size: 12px; line-height: 1.6; max-width: 330px; }
+    .plans { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; align-items: stretch; }
+    .plan { min-height: 250px; display: flex; flex-direction: column; padding: 20px 17px 17px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); position: relative; overflow: hidden; transition: transform .2s ease,border-color .2s ease,background .2s ease; }
+    .plan:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.23); background: linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02)); }
+    .plan.featured { border-color: rgba(255,255,255,.29); background: linear-gradient(155deg,#25252b,#141418 60%); box-shadow: 0 15px 50px rgba(0,0,0,.22); }
+    .plan-badge { min-height: 18px; color: #bcbcc4; text-transform: uppercase; letter-spacing: .13em; font-size: 8px; font-weight: 800; }
+    .plan-days { margin-top: 20px; font-size: 31px; letter-spacing: -.065em; font-weight: 620; }
+    .plan-days span { font-size: 11px; letter-spacing: 0; color: #a0a0aa; font-weight: 500; }
+    .plan-desc { margin-top: 8px; min-height: 35px; color: #92929c; font-size: 10px; line-height: 1.6; }
+    .plan-price { margin-top: auto; padding-top: 19px; color: #f4f4f5; font-size: 13px; font-weight: 650; }
+    .plan-price small { display: block; color: #71717b; font-size: 9px; font-weight: 450; margin-top: 4px; }
+    .plan .btn { margin-top: 15px; width: 100%; min-height: 39px; border-radius: 11px; font-size: 10px; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; }
+    .step { padding: 21px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,.022); }
+    .step-num { color: #777781; letter-spacing: .14em; font-size: 9px; }
+    .step h3 { margin: 22px 0 8px; font-size: 15px; font-weight: 600; }
+    .step p { margin: 0; color: #92929c; line-height: 1.7; font-size: 11px; }
+    .faq { display: grid; grid-template-columns: .75fr 1.25fr; gap: 50px; }
+    details { border-bottom: 1px solid var(--line); padding: 17px 0; }
+    summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; color: #e9e9eb; }
+    summary::-webkit-details-marker { display:none; }
+    summary:after { content: "+"; color: #85858f; font-size: 19px; font-weight: 300; }
+    details[open] summary:after { content: "−"; }
+    details p { color: #92929c; font-size: 11px; line-height: 1.75; margin: 13px 28px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #70707a; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: #eee; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.72); backdrop-filter: blur(12px); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(440px,100%); border: 1px solid var(--line-strong); border-radius: 22px; padding: 25px; background: #141418; box-shadow: 0 30px 100px rgba(0,0,0,.6); }
+    .modal-head { display:flex; justify-content:space-between; align-items:center; }
+    .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); color: #aaa; background: #1c1c21; }
+    .modal h3 { margin: 19px 0 7px; font-size: 22px; letter-spacing: -.04em; }
+    .modal p { color: #9898a2; font-size: 12px; line-height: 1.7; }
+    .modal-label { display:block; margin: 20px 0 8px; color: #aaaab2; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .email-input { width: 100%; height: 45px; border-radius: 11px; border: 1px solid var(--line-strong); outline: none; color: var(--text); background: #0c0c0f; padding: 0 13px; font-size: 12px; }
+    .email-input:focus { border-color: rgba(255,255,255,.4); }
+    .modal-actions { display:flex; gap: 9px; margin-top: 16px; }
+    .modal-actions .btn { flex: 1; }
+    .notice { margin-top: 13px; min-height: 34px; padding: 10px 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; color: #a1a1ab; font-size: 10px; line-height: 1.55; }
+    .notice.error { color: #e2a0a0; border-color: rgba(226,160,160,.25); }
+    .notice.good { color: #a9d2b8; border-color: rgba(169,210,184,.25); }
+    .tiny { color: #71717b; font-size: 9px; line-height: 1.55; }
+    @media (max-width: 920px) { .plans { grid-template-columns: repeat(3,1fr); } .hero { gap: 28px; } }
+    @media (max-width: 680px) { .shell { width: min(100% - 30px,520px); } .topbar { height: 70px; } .nav { gap: 14px; font-size: 10px; } .nav a:not(.nav-cta) { display:none; } .hero { padding: 58px 0 42px; grid-template-columns: 1fr; gap: 30px; } .hero-panel { min-height: 220px; } .panel-title { margin-top: 27px; } .section { padding: 42px 0; } .section-head { align-items: start; flex-direction: column; } .plans { grid-template-columns: repeat(2,1fr); } .plan { min-height: 235px; } .steps { grid-template-columns: 1fr; } .faq { grid-template-columns: 1fr; gap: 12px; } footer { align-items: flex-start; flex-direction: column; } }
+    @media (max-width: 390px) { .plans { grid-template-columns: 1fr; } .plan { min-height: 210px; } }
+  </style>
+  <script>
+    // VANTA STORE CONFIGURATION. Set prices and a secure checkout endpoint here.
+    // Never place payment-provider secret keys in this file.
+    window.VANTA_STORE_CONFIG = {
+      currency: "EUR",
+      locale: "ru-RU",
+      prices: {
+        access_7d: null,
+        access_14d: null,
+        access_30d: null,
+        access_90d: null,
+        access_365d: null
+      },
+      // Optional public HTTPS URL of your server-side checkout Edge Function.
+      // It must create a payment session server-side and return { checkout_url: "https://..." }.
+      checkoutEndpoint: "",
+      supabasePublishableKey: "",
+      supportUrl: "",
+      launcherDownloadUrl: ""
+    };
+  </script>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="Vanta Store home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h4.2l3.8 10.1L15.8 5H20l-6.1 14h-3.8L4 5Z" fill="#F2F2F4"/><path d="M8.2 5 12 15.1 15.8 5" stroke="#A8A8B1" stroke-width=".6"/></svg></span>
+      <span>VANTA<small>STORE</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#plans">Доступ</a>
+      <a href="#how">Как это работает</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" id="launcherLink" href="#download">Лаунчер</a>
+    </nav>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">VANTA VISUAL CLIENT</div>
+        <h1>Визуалы.<br><span>Без лишнего.</span></h1>
+        <p class="hero-copy">Выбери срок доступа к VANTA Visuals. После подтверждения оплаты ты получишь ключ активации для своего аккаунта.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#plans">Выбрать доступ <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="#how">Как получить доступ</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-top"><span>VANTA / ACCESS</span><span><i class="status-dot"></i>PRIVATE CLIENT</span></div>
+        <div class="panel-title">Твой игровой стиль.<br>Твой выбор.</div>
+        <div class="panel-sub">Один аккаунт. Один клиент. Доступ на выбранный срок.</div>
+        <div class="panel-rule"></div>
+        <div class="panel-meta"><span>PURE DARK</span><span>VERSION 1.0</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="plans">
+      <div class="section-head">
+        <div><div class="section-kicker">01 / ACCESS PLANS</div><h2>Выбери свой срок</h2></div>
+        <p class="section-note">Пять вариантов доступа — от короткого периода до целого года. Стоимость задаётся в настройках магазина.</p>
+      </div>
+      <div class="plans" id="plansGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-head">
+        <div><div class="section-kicker">02 / HOW IT WORKS</div><h2>Как получить доступ</h2></div>
+        <p class="section-note">Ключ активируется в VANTA Launcher. Не передавай его другим людям.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="step-num">STEP 01</div><h3>Выбери срок</h3><p>Выбери подходящий период доступа: 7, 14, 30, 90 или 365 дней.</p></article>
+        <article class="step"><div class="step-num">STEP 02</div><h3>Оплати заказ</h3><p>После подключения платёжной системы оплата будет проходить на защищённой странице провайдера.</p></article>
+        <article class="step"><div class="step-num">STEP 03</div><h3>Активируй ключ</h3><p>После подтверждения оплаты сервер выдаст ключ. Введи его при создании VANTA-аккаунта.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="faq">
+        <div><div class="section-kicker">03 / HELP</div><h2>Частые вопросы</h2></div>
+        <div>
+          <details><summary>Когда начнётся срок доступа?</summary><p>Рекомендуем начинать отсчёт с момента успешной активации ключа в аккаунте, а не с момента покупки. Это должно быть закреплено в серверной логике выдачи ключей.</p></details>
+          <details><summary>Где активировать ключ?</summary><p>В VANTA Launcher выбери «Создать аккаунт по ключу» и введи полученный ключ вместе с данными аккаунта.</p></details>
+          <details><summary>Можно ли передать ключ другому человеку?</summary><p>Ключ предназначен для одной активации. После использования повторно активировать его нельзя.</p></details>
+          <details><summary>Как получить помощь?</summary><p>Добавь адрес поддержки в настройку supportUrl в файле index.html. До этого момента кнопка поддержки не отображается.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>© <span id="year"></span> VANTA STORE</span>
+    <div class="footer-links"><a href="#plans">Доступ</a><a href="#faq">Помощь</a><a id="supportLink" href="#" hidden>Поддержка</a></div>
+    <span>PURE DARK / ACCESS STORE</span>
+  </footer>
+
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head"><span class="section-kicker">VANTA / CHECKOUT</span><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button></div>
+      <h3 id="modalTitle">Оформление доступа</h3>
+      <p id="modalDescription">Выбранный период доступа.</p>
+      <label class="modal-label" for="buyerEmail">Email для получения заказа</label>
+      <input class="email-input" id="buyerEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <div class="notice" id="checkoutNotice">Оплата будет доступна после подключения платёжной системы.</div>
+      <div class="modal-actions"><button class="btn btn-secondary" id="modalCancel">Отмена</button><button class="btn btn-primary" id="continueCheckout">Продолжить</button></div>
+      <p class="tiny">Не вводи здесь пароль от VANTA или Microsoft. Оплата должна проходить только на защищённой странице платёжного провайдера.</p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const config = window.VANTA_STORE_CONFIG || {};
+      const products = [
+        { id: "access_7d", days: 7, title: "7 дней", desc: "Попробовать VANTA Visuals", badge: "STARTER" },
+        { id: "access_14d", days: 14, title: "14 дней", desc: "Две недели доступа", badge: "" },
+        { id: "access_30d", days: 30, title: "30 дней", desc: "Месячный доступ", badge: "", featured: true },
+        { id: "access_90d", days: 90, title: "90 дней", desc: "Три месяца доступа", badge: "EXTENDED" },
+        { id: "access_365d", days: 365, title: "365 дней", desc: "Годовой доступ", badge: "YEARLY" }
+      ];
+      const byId = id => products.find(p => p.id === id);
+      const formatPrice = value => {
+        if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return "Цена скоро";
+        try { return new Intl.NumberFormat(config.locale || "ru-RU", { style: "currency", currency: config.currency || "EUR", maximumFractionDigits: 2 }).format(value); }
+        catch { return `${value.toFixed(2)} ${config.currency || "EUR"}`; }
+      };
+      const grid = document.getElementById("plansGrid");
+      const modal = document.getElementById("checkoutModal");
+      const notice = document.getElementById("checkoutNotice");
+      const email = document.getElementById("buyerEmail");
+      let selected = null;
+      function renderPlans() {
+        grid.innerHTML = products.map(p => {
+          const price = formatPrice(config.prices && config.prices[p.id]);
+          return `<article class="plan ${p.featured ? "featured" : ""}">
+            <div class="plan-badge">${p.badge || "&nbsp;"}</div>
+            <div class="plan-days">${p.days}<span> дней</span></div>
+            <div class="plan-desc">${p.desc}</div>
+            <div class="plan-price">${price}<small>Срок доступа: ${p.days} ${p.days === 1 ? "день" : "дней"}</small></div>
+            <button class="btn ${p.featured ? "btn-primary" : "btn-secondary"}" data-buy="${p.id}">Выбрать доступ <span aria-hidden="true">↗</span></button>
+          </article>`;
+        }).join("");
+        grid.querySelectorAll("[data-buy]").forEach(button => button.addEventListener("click", () => openCheckout(button.dataset.buy)));
+      }
+      function openCheckout(id) {
+        selected = byId(id);
+        if (!selected) return;
+        document.getElementById("modalDescription").textContent = `${selected.title} · ${selected.desc} · ${formatPrice(config.prices && config.prices[selected.id])}`;
+        email.value = "";
+        notice.className = "notice";
+        notice.textContent = config.checkoutEndpoint ? "Укажи email для заказа и продолжи к защищённой оплате." : "Оплата пока не подключена. Сначала настрой платёжную систему и checkoutEndpoint в index.html.";
+        modal.classList.add("open");
+        setTimeout(() => email.focus(), 60);
+      }
+      function closeModal() { modal.classList.remove("open"); selected = null; }
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("modalCancel").addEventListener("click", closeModal);
+      modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+      document.getElementById("continueCheckout").addEventListener("click", async () => {
+        if (!selected) return;
+        if (!config.checkoutEndpoint) {
+          notice.className = "notice error";
+          notice.textContent = "Платёжная система ещё не подключена. Покупка не была создана и деньги не списывались.";
+          return;
+        }
+        const buyerEmail = email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyerEmail)) {
+          notice.className = "notice error";
+          notice.textContent = "Введи корректный email.";
+          email.focus();
+          return;
+        }
+        const button = document.getElementById("continueCheckout");
+        button.disabled = true;
+        button.textContent = "Создаём заказ…";
+        notice.className = "notice";
+        notice.textContent = "Связываемся с сервером оплаты…";
+        try {
+          const headers = { "Content-Type": "application/json" };
+          if (config.supabasePublishableKey) headers.apikey = config.supabasePublishableKey;
+          const response = await fetch(config.checkoutEndpoint, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ product_id: selected.id, email: buyerEmail })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || typeof data.checkout_url !== "string" || !/^https:\/\//i.test(data.checkout_url)) {
+            throw new Error(data.error || "Сервер не вернул безопасную ссылку оплаты.");
+          }
+          window.location.assign(data.checkout_url);
+        } catch (error) {
+          notice.className = "notice error";
+          notice.textContent = error instanceof Error ? error.message : "Не удалось создать заказ.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "Продолжить";
+        }
+      });
+      const launcherLink = document.getElementById("launcherLink");
+      if (config.launcherDownloadUrl) launcherLink.href = config.launcherDownloadUrl;
+      else launcherLink.addEventListener("click", e => { e.preventDefault(); alert("Ссылка на загрузку лаунчера ещё не настроена."); });
+      const supportLink = document.getElementById("supportLink");
+      if (config.supportUrl) { supportLink.href = config.supportUrl; supportLink.hidden = false; }
+      document.getElementById("year").textContent = new Date().getFullYear();
+      renderPlans();
+    })();
+  </script>
+</body>
+</html>
